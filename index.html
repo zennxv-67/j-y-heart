@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J & Y ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+}
+
+canvas{
+    display:block;
+}
+</style>
+</head>
+<body>
+
+<canvas id="c"></canvas>
+
+<script>
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+let angle = 0;
+let reveal = 0;
+
+function heartX(t){
+    return 16 * Math.pow(Math.sin(t), 3);
+}
+
+function heartY(t){
+    return 13 * Math.cos(t)
+         - 5 * Math.cos(2 * t)
+         - 2 * Math.cos(3 * t)
+         - Math.cos(4 * t);
+}
+
+function draw(){
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+
+    /* Tamaño adaptable */
+    const scale = Math.min(canvas.width, canvas.height) / 35;
+
+    /* Latido suave */
+    const pulse = 1 + 0.035 * Math.sin(angle);
+
+    if(reveal < 1){
+        reveal += 0.001;
+    }
+
+    ctx.globalAlpha = reveal;
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    /* Texto adaptable */
+    const textSize = Math.max(16, scale * 0.8);
+    ctx.font = `bold ${textSize}px Arial`;
+
+    for(let i = 0; i < 120; i++){
+
+        let t = (i / 120) * Math.PI * 2;
+
+        let x = heartX(t) * scale * pulse;
+        let y = -heartY(t) * scale * pulse;
+
+        ctx.fillStyle = "#ff3366";
+        ctx.shadowColor = "#ff0033";
+        ctx.shadowBlur = 20;
+
+        ctx.fillText(
+            "I love you",
+            cx + x,
+            cy + y
+        );
+    }
+
+    /* Iniciales adaptables */
+    const centerSize = Math.max(55, scale * 2.2);
+
+    ctx.font = `bold ${centerSize}px Arial`;
+
+    ctx.fillStyle = "#ff3366";
+    ctx.shadowColor = "#ff0033";
+    ctx.shadowBlur = 25;
+
+    ctx.fillText("J", cx - centerSize * 0.8, cy);
+    ctx.fillText("&", cx, cy + centerSize * 0.15);
+    ctx.fillText("Y", cx + centerSize * 0.8, cy);
+
+    ctx.globalAlpha = 1;
+
+    /* Latido lento */
+    angle += 0.015;
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
